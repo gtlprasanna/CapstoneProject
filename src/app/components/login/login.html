@@ -1,0 +1,21 @@
+
+<h2 >Login</h2>
+<div class="login-container">
+    
+<form>
+<label>Email</label><br>
+<input type="email" name="email" [(ngModel)]="email"><br><br>
+
+<label>Password</label><br>
+<input type="password" name="password" [(ngModel)]="password"><br><br>
+
+<button type="button" (click)="login()">Login</button>
+
+<br><br>
+
+<p>
+    New User?
+    <a routerLink="/register">Register here</a>
+</p>
+</form>
+</div>

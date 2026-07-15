@@ -1,0 +1,56 @@
+<h2 >Insurance Policy </h2>
+<h3>Add Policy</h3>
+
+<label>Policy Number</label><br>
+<input type="text" [(ngModel)]="policy.policyNumber"><br><br>
+
+<label>Policy Name</label><br>
+<input type="text" [(ngModel)]="policy.policyName"><br><br>
+
+<label>Coverage Amount</label><br>
+<input type="number" [(ngModel)]="policy.coverageAmount"><br><br>
+
+<label>Premium</label><br>
+<input type="number" [(ngModel)]="policy.premium"><br><br>
+
+
+<label>Start Date</label><br>
+<input type="date" [(ngModel)]="policy.startDate"><br><br>
+
+<label>End Date</label><br>
+<input type="date" [(ngModel)]="policy.endDate"><br><br>
+
+<label>Description</label><br>
+<textarea [(ngModel)]="policy.description"></textarea><br><br>
+
+
+<button (click)="addPolicy()">{{policy.policyId>0 ?'Update Policy':'Add Policy'}}</button>
+
+<hr>
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Policy Number</th>
+    <th>Policy Name</th>
+    <th>Coverage</th>
+    <th>Premium</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Description</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of policies">
+    <td>{{p.policyId}}</td>
+    <td>{{p.policyNumber}}</td>
+    <td>{{p.policyName}}</td>
+    <td>{{p.coverageAmount}}</td>
+    <td>{{p.premium}}</td>
+    <td>{{p.startDate}}</td>
+    <td>{{p.endDate}}</td>
+    <td>{{p.description}}</td>
+    <td>
+        <button (click)="editPolicy(p)">Edit</button>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,19 @@
+<h2>My Claims</h2>
+
+<table border="1">
+  <tr>
+    <th>Claim ID</th>
+    <th>Policy</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Status</th>
+  </tr>
+
+  <tr *ngFor="let claim of claims">
+    <td>{{ claim.id }}</td>
+    <td>{{ claim.policy?.policyNumber }}</td>
+    <td>{{ claim.claimAmount }}</td>
+    <td>{{ claim.claimDate }}</td>
+    <td>{{ claim.status }}</td>
+  </tr>
+</table>

@@ -1,0 +1,12 @@
+
+
+h1{
+    text-align:center;
+}
+
+button{
+    width:220px;
+    padding:10px;
+    margin:10px;
+    cursor:pointer;
+}

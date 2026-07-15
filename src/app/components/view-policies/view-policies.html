@@ -1,0 +1,25 @@
+<h2>Available Policies</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Policy Number</th>
+      <th>Policy Name</th>
+      <th>Coverage</th>
+      <th>Premium</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of policies">
+      <td>{{ p.policyNumber }}</td>
+      <td>{{ p.policyName }}</td>
+      <td>{{ p.coverageAmount }}</td>
+      <td>{{ p.premium }}</td>
+      <td>
+        <button (click)="submitClaim(p)">Submit Claim</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

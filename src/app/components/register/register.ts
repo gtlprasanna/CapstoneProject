@@ -1,0 +1,51 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+
+import { Auth } from '../../services/auth';
+
+@Component({
+  selector: 'app-register',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './register.html',
+  styleUrl: './register.css'
+})
+export class RegisterComponent {
+
+  name = '';
+  email = '';
+  password = '';
+  role = 'CUSTOMER';
+
+  constructor(
+    private auth: Auth,
+    private router: Router
+  ) {}
+
+  register() {
+
+    const data = {
+      name: this.name,
+      email: this.email,
+      password: this.password,
+      role: this.role
+    };
+
+    this.auth.register(data).subscribe({
+
+      next: (response) => {
+        alert(response);
+        this.router.navigate(['/']);
+      },
+
+      error: () => {
+        alert("Registration Failed");
+      }
+
+    });
+
+  }
+
+}
+
